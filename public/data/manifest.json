@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261129-165906",
+    "title": "Pure Simplicity #361",
+    "imageUrl": "output/buddha-20261129-165906.jpg",
+    "prompt": "A photorealistic photograph of a monumental unglazed terracotta Buddha carved in relief, on a weathered wooden dock over a glassy lake at dusk. Lit by dappled light filtering through leaves. A palette of organic earth tones. A close macro view of the face. Subtle, lifelike detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "unglazed terracotta",
+      "pose": "carved in relief",
+      "scale": "monumental",
+      "place": "on a weathered wooden dock over a glassy lake",
+      "time": "at dusk",
+      "medium": "photorealistic photograph",
+      "lighting": "dappled light filtering through leaves",
+      "palette": "organic earth tones",
+      "camera": "a close macro view of the face",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 309442,
+    "date": "2026-11-29",
+    "tags": [
+      "Grounded Nature",
+      "Hand-Crafted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261129-165906.webp",
+    "displayUrl": "output/display/buddha-20261129-165906.webp"
+  },
+  {
     "id": "buddha-20261128-165741",
     "title": "Mossy Stone #433",
     "imageUrl": "output/buddha-20261128-165741.jpg",
