@@ -1,5 +1,35 @@
 [
   {
+    "id": "buddha-20261130-212957",
+    "title": "Inner Calm #207",
+    "imageUrl": "output/buddha-20261130-212957.jpg",
+    "prompt": "An editorial nature photograph of a weathered limestone Buddha shown as a head only with hairline cracks mended in gold, within a peaceful earthen hermitage among rolling hills in the late afternoon in soft drifting mist, with cranes passing overhead. Lit by warm rim lighting. A palette of soft pastels. Seen from directly overhead. Sharp focus with fine detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "weathered limestone",
+      "pose": "shown as a head only",
+      "expression": "with hairline cracks mended in gold",
+      "place": "within a peaceful earthen hermitage among rolling hills",
+      "time": "in the late afternoon",
+      "atmosphere": "in soft drifting mist",
+      "companions": "with cranes passing overhead",
+      "medium": "editorial nature photograph",
+      "lighting": "warm rim lighting",
+      "palette": "soft pastels",
+      "camera": "seen from directly overhead",
+      "finish": "sharp focus with fine detail throughout"
+    },
+    "seed": 278551,
+    "date": "2026-11-30",
+    "tags": [
+      "Serenity",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261130-212957.webp",
+    "displayUrl": "output/display/buddha-20261130-212957.webp"
+  },
+  {
     "id": "buddha-20261129-165906",
     "title": "Pure Simplicity #361",
     "imageUrl": "output/buddha-20261129-165906.jpg",
