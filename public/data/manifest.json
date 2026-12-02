@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261202-055326",
+    "title": "Gentle Awakening #365",
+    "imageUrl": "output/buddha-20261202-055326.jpg",
+    "prompt": "A cinematic digital painting of a golden low-poly Buddha standing with one hand raised in a gesture of reassurance with timeless quiet eyes, at the center of a vast rotating mandala of light in endless starlit night with faint auroras shimmering overhead. Lit by cool backlight with gold highlights. Richly detailed down to the smallest surface.",
+    "theme": "cosmic",
+    "variables": {
+      "material": "golden low-poly",
+      "pose": "standing with one hand raised in a gesture of reassurance",
+      "expression": "with timeless quiet eyes",
+      "place": "at the center of a vast rotating mandala of light",
+      "time": "in endless starlit night",
+      "atmosphere": "with faint auroras shimmering overhead",
+      "medium": "cinematic digital painting",
+      "lighting": "cool backlight with gold highlights",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 700563,
+    "date": "2026-12-02",
+    "tags": [
+      "Serenity",
+      "Sacred Geometry",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261202-055326.webp",
+    "displayUrl": "output/display/buddha-20261202-055326.webp"
+  },
+  {
     "id": "buddha-20261130-212957",
     "title": "Inner Calm #207",
     "imageUrl": "output/buddha-20261130-212957.jpg",
