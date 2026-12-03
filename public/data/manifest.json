@@ -1,5 +1,35 @@
 [
   {
+    "id": "buddha-20261203-102105",
+    "title": "Rooted Stillness #148",
+    "imageUrl": "output/buddha-20261203-102105.jpg",
+    "prompt": "A woodblock print of a towering pale jade Buddha walking with quiet, deliberate steps with a soft, compassionate expression, beside a winding country path lined with wild lavender and sage at twilight as light rain falls. Lit by dramatic chiaroscuro with deep shadows. A palette of near-monochrome greys with a single warm accent. Every surface shows fine, crisp texture.",
+    "theme": "organic",
+    "variables": {
+      "material": "pale jade",
+      "pose": "walking with quiet, deliberate steps",
+      "expression": "with a soft, compassionate expression",
+      "scale": "towering",
+      "place": "beside a winding country path lined with wild lavender and sage",
+      "time": "at twilight",
+      "atmosphere": "as light rain falls",
+      "medium": "woodblock print",
+      "lighting": "dramatic chiaroscuro with deep shadows",
+      "palette": "near-monochrome greys with a single warm accent",
+      "finish": "every surface shows fine, crisp texture"
+    },
+    "seed": 535987,
+    "date": "2026-12-03",
+    "tags": [
+      "Serenity",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261203-102105.webp",
+    "displayUrl": "output/display/buddha-20261203-102105.webp"
+  },
+  {
     "id": "buddha-20261202-055326",
     "title": "Gentle Awakening #365",
     "imageUrl": "output/buddha-20261202-055326.jpg",
