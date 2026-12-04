@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261204-170601",
+    "title": "Earthen Grace #932",
+    "imageUrl": "output/buddha-20261204-170601.jpg",
+    "prompt": "A fine art photograph with subtle film grain of a white marble Buddha shown as a bust, head and shoulders only with a gentle half-smile, under a canopy of golden maple leaves at first light. Lit by soft diffused natural light. A palette of black and gold. A wide establishing shot. Subtle, lifelike detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "white marble",
+      "pose": "shown as a bust, head and shoulders only",
+      "expression": "with a gentle half-smile",
+      "place": "under a canopy of golden maple leaves",
+      "time": "at first light",
+      "medium": "fine art photograph with subtle film grain",
+      "lighting": "soft diffused natural light",
+      "palette": "black and gold",
+      "camera": "a wide establishing shot",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 263492,
+    "date": "2026-12-04",
+    "tags": [
+      "Grounded Nature",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261204-170601.webp",
+    "displayUrl": "output/display/buddha-20261204-170601.webp"
+  },
+  {
     "id": "buddha-20261203-102105",
     "title": "Rooted Stillness #148",
     "imageUrl": "output/buddha-20261203-102105.jpg",
