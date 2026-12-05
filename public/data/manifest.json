@@ -1,5 +1,29 @@
 [
   {
+    "id": "buddha-20261205-171752",
+    "title": "Mindful Breath #587",
+    "imageUrl": "output/buddha-20261205-171752.jpg",
+    "prompt": "A polished 3D render of a gold-veined obsidian Buddha seated in meditation with hands resting in the lap, inside a bioluminescent crystal cavern threaded with pulsing ley lines in clear still air, with orbiting rings of light. Lit by the gentle glow of candlelight. Sharp focus with fine detail throughout.",
+    "theme": "cosmic",
+    "variables": {
+      "material": "gold-veined obsidian",
+      "pose": "seated in meditation with hands resting in the lap",
+      "place": "inside a bioluminescent crystal cavern threaded with pulsing ley lines",
+      "atmosphere": "in clear still air",
+      "companions": "with orbiting rings of light",
+      "medium": "polished 3D render",
+      "lighting": "the gentle glow of candlelight",
+      "finish": "sharp focus with fine detail throughout"
+    },
+    "seed": 200305,
+    "date": "2026-12-05",
+    "tags": [
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261205-171752.webp",
+    "displayUrl": "output/display/buddha-20261205-171752.webp"
+  },
+  {
     "id": "buddha-20261204-170601",
     "title": "Earthen Grace #932",
     "imageUrl": "output/buddha-20261204-170601.jpg",
