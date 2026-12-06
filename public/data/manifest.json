@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261206-171510",
+    "title": "Quantum Silence #688",
+    "imageUrl": "output/buddha-20261206-171510.jpg",
+    "prompt": "An oil painting on canvas of a holographic wireframe Buddha seated in lotus position, on a mirror-still black sea beneath a sky of slow-turning galaxies in the golden hour, with lotus flowers at its base. Lit by light glowing from within the figure. A palette of gold and iridescent teal. Richly detailed down to the smallest surface.",
+    "theme": "cosmic",
+    "variables": {
+      "material": "holographic wireframe",
+      "pose": "seated in lotus position",
+      "place": "on a mirror-still black sea beneath a sky of slow-turning galaxies",
+      "time": "in the golden hour",
+      "companions": "with lotus flowers at its base",
+      "medium": "oil painting on canvas",
+      "lighting": "light glowing from within the figure",
+      "palette": "gold and iridescent teal",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 962595,
+    "date": "2026-12-06",
+    "tags": [
+      "Sacred Geometry",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261206-171510.webp",
+    "displayUrl": "output/display/buddha-20261206-171510.webp"
+  },
+  {
     "id": "buddha-20261205-171752",
     "title": "Mindful Breath #587",
     "imageUrl": "output/buddha-20261205-171752.jpg",
