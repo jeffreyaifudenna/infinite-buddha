@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261207-215812",
+    "title": "Simple Life #770",
+    "imageUrl": "output/buddha-20261207-215812.jpg",
+    "prompt": "A watercolor on textured paper of a hand-carved sandstone Buddha shown as a pair of hands resting in the meditation gesture, within a minimalist wooden sanctuary overlooking a meadow in the blue hour before sunrise. Lit by a single shaft of light. A palette of warm amber and umber. Every surface shows fine, crisp texture.",
+    "theme": "organic",
+    "variables": {
+      "material": "hand-carved sandstone",
+      "pose": "shown as a pair of hands resting in the meditation gesture",
+      "place": "within a minimalist wooden sanctuary overlooking a meadow",
+      "time": "in the blue hour before sunrise",
+      "medium": "watercolor on textured paper",
+      "lighting": "a single shaft of light",
+      "palette": "warm amber and umber",
+      "finish": "every surface shows fine, crisp texture"
+    },
+    "seed": 495349,
+    "date": "2026-12-07",
+    "tags": [
+      "Grounded Nature",
+      "Hand-Crafted",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261207-215812.webp",
+    "displayUrl": "output/display/buddha-20261207-215812.webp"
+  },
+  {
     "id": "buddha-20261206-171510",
     "title": "Quantum Silence #688",
     "imageUrl": "output/buddha-20261206-171510.jpg",
