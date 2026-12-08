@@ -1,5 +1,32 @@
 [
   {
+    "id": "buddha-20261208-203337",
+    "title": "Dawn Meditation #734",
+    "imageUrl": "output/buddha-20261208-203337.jpg",
+    "prompt": "An ink wash painting of a reclaimed driftwood Buddha carved in relief with an understated knowing smile, on a quiet hillside overlooking a green valley with fireflies hovering. Lit by shafts of light through volumetric haze. Subtle, lifelike detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "reclaimed driftwood",
+      "pose": "carved in relief",
+      "expression": "with an understated knowing smile",
+      "place": "on a quiet hillside overlooking a green valley",
+      "atmosphere": "with fireflies hovering",
+      "medium": "ink wash painting",
+      "lighting": "shafts of light through volumetric haze",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 904575,
+    "date": "2026-12-08",
+    "tags": [
+      "Serenity",
+      "Hand-Crafted",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261208-203337.webp",
+    "displayUrl": "output/display/buddha-20261208-203337.webp"
+  },
+  {
     "id": "buddha-20261207-215812",
     "title": "Simple Life #770",
     "imageUrl": "output/buddha-20261207-215812.jpg",
