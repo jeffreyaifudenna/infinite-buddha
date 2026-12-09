@@ -1,5 +1,35 @@
 [
   {
+    "id": "buddha-20261209-233025",
+    "title": "River Stone #545",
+    "imageUrl": "output/buddha-20261209-233025.jpg",
+    "prompt": "A documentary photograph with natural colors of a sun-dried clay Buddha reclining on one side with eyes closed in calm, on a windswept coastal cliff above a calm sea at dawn with dust motes suspended in the light, with a single flower laid before it. Lit by dappled light filtering through leaves. Shot on a 35mm lens with shallow depth of field. Sharp focus with fine detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "sun-dried clay",
+      "pose": "reclining on one side",
+      "expression": "with eyes closed in calm",
+      "place": "on a windswept coastal cliff above a calm sea",
+      "time": "at dawn",
+      "atmosphere": "with dust motes suspended in the light",
+      "companions": "with a single flower laid before it",
+      "medium": "documentary photograph with natural colors",
+      "lighting": "dappled light filtering through leaves",
+      "camera": "shot on a 35mm lens with shallow depth of field",
+      "finish": "sharp focus with fine detail throughout"
+    },
+    "seed": 578274,
+    "date": "2026-12-09",
+    "tags": [
+      "Serenity",
+      "Grounded Nature",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261209-233025.webp",
+    "displayUrl": "output/display/buddha-20261209-233025.webp"
+  },
+  {
     "id": "buddha-20261208-203337",
     "title": "Dawn Meditation #734",
     "imageUrl": "output/buddha-20261208-203337.jpg",
