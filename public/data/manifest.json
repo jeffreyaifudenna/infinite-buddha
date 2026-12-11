@@ -1,5 +1,32 @@
 [
   {
+    "id": "buddha-20261211-013918",
+    "title": "Natural Balance #267",
+    "imageUrl": "output/buddha-20261211-013918.jpg",
+    "prompt": "A photorealistic photograph of a contemporary minimalist gold-leafed wood Buddha seated with one hand touching the earth with a serene downcast gaze, within a tranquil bamboo grove at dusk. A medium shot at eye level. Richly detailed down to the smallest surface.",
+    "theme": "organic",
+    "variables": {
+      "material": "gold-leafed wood",
+      "pose": "seated with one hand touching the earth",
+      "expression": "with a serene downcast gaze",
+      "lineage": "contemporary minimalist",
+      "place": "within a tranquil bamboo grove",
+      "time": "at dusk",
+      "medium": "photorealistic photograph",
+      "camera": "a medium shot at eye level",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 576857,
+    "date": "2026-12-11",
+    "tags": [
+      "Serenity",
+      "Grounded Nature",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261211-013918.webp",
+    "displayUrl": "output/display/buddha-20261211-013918.webp"
+  },
+  {
     "id": "buddha-20261209-233025",
     "title": "River Stone #545",
     "imageUrl": "output/buddha-20261209-233025.jpg",
