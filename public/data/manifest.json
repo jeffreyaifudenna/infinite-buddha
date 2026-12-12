@@ -1,5 +1,31 @@
 [
   {
+    "id": "buddha-20261212-013715",
+    "title": "Quiet Waters #776",
+    "imageUrl": "output/buddha-20261212-013715.jpg",
+    "prompt": "An editorial nature photograph of a worn soapstone Buddha standing with one hand raised in a gesture of reassurance, in a serene zen rock garden of raked white gravel with incense smoke curling upward. Lit by cool overcast light. A palette of organic earth tones. Every surface shows fine, crisp texture.",
+    "theme": "organic",
+    "variables": {
+      "material": "worn soapstone",
+      "pose": "standing with one hand raised in a gesture of reassurance",
+      "place": "in a serene zen rock garden of raked white gravel",
+      "atmosphere": "with incense smoke curling upward",
+      "medium": "editorial nature photograph",
+      "lighting": "cool overcast light",
+      "palette": "organic earth tones",
+      "finish": "every surface shows fine, crisp texture"
+    },
+    "seed": 341970,
+    "date": "2026-12-12",
+    "tags": [
+      "Serenity",
+      "Grounded Nature",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261212-013715.webp",
+    "displayUrl": "output/display/buddha-20261212-013715.webp"
+  },
+  {
     "id": "buddha-20261211-013918",
     "title": "Natural Balance #267",
     "imageUrl": "output/buddha-20261211-013918.jpg",
