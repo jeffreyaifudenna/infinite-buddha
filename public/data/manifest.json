@@ -1,5 +1,35 @@
 [
   {
+    "id": "buddha-20261213-235317",
+    "title": "Tranquil Shade #866",
+    "imageUrl": "output/buddha-20261213-235317.jpg",
+    "prompt": "A woodblock print of a Sukhothai Thai translucent glass Buddha shown as a bust, head and shoulders only with hairline cracks mended in gold, beneath an old gnarled olive tree in a sunlit orchard in the late afternoon in soft drifting mist, with a sparrow perched on its shoulder. Lit by soft diffused natural light. Sharp focus with fine detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "translucent glass",
+      "pose": "shown as a bust, head and shoulders only",
+      "expression": "with hairline cracks mended in gold",
+      "lineage": "Sukhothai Thai",
+      "place": "beneath an old gnarled olive tree in a sunlit orchard",
+      "time": "in the late afternoon",
+      "atmosphere": "in soft drifting mist",
+      "companions": "with a sparrow perched on its shoulder",
+      "medium": "woodblock print",
+      "lighting": "soft diffused natural light",
+      "finish": "sharp focus with fine detail throughout"
+    },
+    "seed": 609858,
+    "date": "2026-12-13",
+    "tags": [
+      "Grounded Nature",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261213-235317.webp",
+    "displayUrl": "output/display/buddha-20261213-235317.webp"
+  },
+  {
     "id": "buddha-20261213-001414",
     "title": "Serene Grove #568",
     "imageUrl": "output/buddha-20261213-001414.jpg",
