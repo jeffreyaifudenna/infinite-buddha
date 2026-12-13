@@ -1,5 +1,32 @@
 [
   {
+    "id": "buddha-20261213-001414",
+    "title": "Serene Grove #568",
+    "imageUrl": "output/buddha-20261213-001414.jpg",
+    "prompt": "A fine art photograph with subtle film grain of a dark walnut Buddha shown as a head only, beside a still mountain lake under an overcast midday sky among drifting autumn leaves. Lit by warm rim lighting. A low angle looking up at the figure. Subtle, lifelike detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "dark walnut",
+      "pose": "shown as a head only",
+      "place": "beside a still mountain lake",
+      "time": "under an overcast midday sky",
+      "atmosphere": "among drifting autumn leaves",
+      "medium": "fine art photograph with subtle film grain",
+      "lighting": "warm rim lighting",
+      "camera": "a low angle looking up at the figure",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 809824,
+    "date": "2026-12-13",
+    "tags": [
+      "Grounded Nature",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261213-001414.webp",
+    "displayUrl": "output/display/buddha-20261213-001414.webp"
+  },
+  {
     "id": "buddha-20261212-013715",
     "title": "Quiet Waters #776",
     "imageUrl": "output/buddha-20261212-013715.jpg",
