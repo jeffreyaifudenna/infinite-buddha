@@ -1,5 +1,29 @@
 [
   {
+    "id": "buddha-20261215-051851",
+    "title": "Grounded Peace #879",
+    "imageUrl": "output/buddha-20261215-051851.jpg",
+    "prompt": "A watercolor on textured paper of a palm-sized weathered teak Buddha seated in lotus position, beside a shallow forest pool edged with tall reeds. Richly detailed down to the smallest surface.",
+    "theme": "organic",
+    "variables": {
+      "material": "weathered teak",
+      "pose": "seated in lotus position",
+      "scale": "palm-sized",
+      "place": "beside a shallow forest pool edged with tall reeds",
+      "medium": "watercolor on textured paper",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 917902,
+    "date": "2026-12-15",
+    "tags": [
+      "Grounded Nature",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261215-051851.webp",
+    "displayUrl": "output/display/buddha-20261215-051851.webp"
+  },
+  {
     "id": "buddha-20261213-235317",
     "title": "Tranquil Shade #866",
     "imageUrl": "output/buddha-20261213-235317.jpg",
