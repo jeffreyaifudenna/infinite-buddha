@@ -1,5 +1,34 @@
 [
   {
+    "id": "buddha-20261216-034733",
+    "title": "Humble Path #463",
+    "imageUrl": "output/buddha-20261216-034733.jpg",
+    "prompt": "An ink wash painting of a life-sized carved cedar Buddha shown as a pair of hands resting in the meditation gesture, beside a gentle mountain stream flowing over smooth river stones at first light. Lit by dramatic chiaroscuro with deep shadows. A palette of soft pastels. Every surface shows fine, crisp texture.",
+    "theme": "organic",
+    "variables": {
+      "material": "carved cedar",
+      "pose": "shown as a pair of hands resting in the meditation gesture",
+      "scale": "life-sized",
+      "place": "beside a gentle mountain stream flowing over smooth river stones",
+      "time": "at first light",
+      "medium": "ink wash painting",
+      "lighting": "dramatic chiaroscuro with deep shadows",
+      "palette": "soft pastels",
+      "finish": "every surface shows fine, crisp texture"
+    },
+    "seed": 404874,
+    "date": "2026-12-16",
+    "tags": [
+      "Grounded Nature",
+      "Hand-Crafted",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261216-034733.webp",
+    "displayUrl": "output/display/buddha-20261216-034733.webp"
+  },
+  {
     "id": "buddha-20261215-051851",
     "title": "Grounded Peace #879",
     "imageUrl": "output/buddha-20261215-051851.jpg",
