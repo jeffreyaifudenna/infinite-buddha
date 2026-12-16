@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261216-185911",
+    "title": "Sublime Silence #834",
+    "imageUrl": "output/buddha-20261216-185911.jpg",
+    "prompt": "An oil painting on canvas of a soft-glazed porcelain Buddha walking with quiet, deliberate steps with a soft, compassionate expression, within a secluded stone courtyard shaded by cherry trees under a full moon. Lit by a single shaft of light. Subtle, lifelike detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "soft-glazed porcelain",
+      "pose": "walking with quiet, deliberate steps",
+      "expression": "with a soft, compassionate expression",
+      "place": "within a secluded stone courtyard shaded by cherry trees",
+      "time": "under a full moon",
+      "medium": "oil painting on canvas",
+      "lighting": "a single shaft of light",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 518848,
+    "date": "2026-12-16",
+    "tags": [
+      "Serenity",
+      "Grounded Nature",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261216-185911.webp",
+    "displayUrl": "output/display/buddha-20261216-185911.webp"
+  },
+  {
     "id": "buddha-20261216-034733",
     "title": "Humble Path #463",
     "imageUrl": "output/buddha-20261216-034733.jpg",
