@@ -1,5 +1,36 @@
 [
   {
+    "id": "buddha-20261217-151039",
+    "title": "Quiet Horizon #688",
+    "imageUrl": "output/buddha-20261217-151039.jpg",
+    "prompt": "A photorealistic photograph of a miniature Tibetan hand-hewn granite Buddha reclining on one side with a gentle half-smile, in a terraced hillside tea garden in the golden hour, with a single deer resting nearby. A palette of near-monochrome greys with a single warm accent. Seen from directly overhead. Sharp focus with fine detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "hand-hewn granite",
+      "pose": "reclining on one side",
+      "expression": "with a gentle half-smile",
+      "scale": "miniature",
+      "lineage": "Tibetan",
+      "place": "in a terraced hillside tea garden",
+      "time": "in the golden hour",
+      "companions": "with a single deer resting nearby",
+      "medium": "photorealistic photograph",
+      "palette": "near-monochrome greys with a single warm accent",
+      "camera": "seen from directly overhead",
+      "finish": "sharp focus with fine detail throughout"
+    },
+    "seed": 943355,
+    "date": "2026-12-17",
+    "tags": [
+      "Grounded Nature",
+      "Hand-Crafted",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261217-151039.webp",
+    "displayUrl": "output/display/buddha-20261217-151039.webp"
+  },
+  {
     "id": "buddha-20261216-185911",
     "title": "Sublime Silence #834",
     "imageUrl": "output/buddha-20261216-185911.jpg",
