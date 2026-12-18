@@ -1,5 +1,35 @@
 [
   {
+    "id": "buddha-20261218-150557",
+    "title": "Calm Sanctuary #849",
+    "imageUrl": "output/buddha-20261218-150557.jpg",
+    "prompt": "A documentary photograph with natural colors of a Sri Lankan lichen-spotted basalt Buddha seated with one hand touching the earth with an understated knowing smile, in a rural courtyard filled with potted ferns at dawn among falling cherry blossoms, with a small pool of koi at its feet. A palette of muted greens and greys. A close macro view of the face. Richly detailed down to the smallest surface.",
+    "theme": "organic",
+    "variables": {
+      "material": "lichen-spotted basalt",
+      "pose": "seated with one hand touching the earth",
+      "expression": "with an understated knowing smile",
+      "lineage": "Sri Lankan",
+      "place": "in a rural courtyard filled with potted ferns",
+      "time": "at dawn",
+      "atmosphere": "among falling cherry blossoms",
+      "companions": "with a small pool of koi at its feet",
+      "medium": "documentary photograph with natural colors",
+      "palette": "muted greens and greys",
+      "camera": "a close macro view of the face",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 598712,
+    "date": "2026-12-18",
+    "tags": [
+      "Grounded Nature",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261218-150557.webp",
+    "displayUrl": "output/display/buddha-20261218-150557.webp"
+  },
+  {
     "id": "buddha-20261217-151039",
     "title": "Quiet Horizon #688",
     "imageUrl": "output/buddha-20261217-151039.jpg",
