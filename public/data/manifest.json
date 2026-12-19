@@ -1,5 +1,32 @@
 [
   {
+    "id": "buddha-20261219-141832",
+    "title": "Sacred Echo #673",
+    "imageUrl": "output/buddha-20261219-141832.jpg",
+    "prompt": "An editorial nature photograph of a monumental unglazed terracotta Buddha seated in meditation with hands resting in the lap, under the canopy of an ancient oak in a forest grove at dusk, with floating paper lanterns. Lit by shafts of light through volumetric haze. Every surface shows fine, crisp texture.",
+    "theme": "organic",
+    "variables": {
+      "material": "unglazed terracotta",
+      "pose": "seated in meditation with hands resting in the lap",
+      "scale": "monumental",
+      "place": "under the canopy of an ancient oak in a forest grove",
+      "time": "at dusk",
+      "companions": "with floating paper lanterns",
+      "medium": "editorial nature photograph",
+      "lighting": "shafts of light through volumetric haze",
+      "finish": "every surface shows fine, crisp texture"
+    },
+    "seed": 122468,
+    "date": "2026-12-19",
+    "tags": [
+      "Grounded Nature",
+      "Hand-Crafted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261219-141832.webp",
+    "displayUrl": "output/display/buddha-20261219-141832.webp"
+  },
+  {
     "id": "buddha-20261218-150557",
     "title": "Calm Sanctuary #849",
     "imageUrl": "output/buddha-20261218-150557.jpg",
