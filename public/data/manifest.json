@@ -1,5 +1,34 @@
 [
   {
+    "id": "buddha-20261220-173313",
+    "title": "Quiet Stillness #785",
+    "imageUrl": "output/buddha-20261220-173313.jpg",
+    "prompt": "A woodblock print of a towering polished black lacquer Buddha standing with one hand raised in a gesture of reassurance with eyes closed in calm, under the shade of an ancient weeping willow beside a quiet pond at twilight. Lit by the gentle glow of candlelight. A palette of warm amber and umber. Subtle, lifelike detail throughout.",
+    "theme": "organic",
+    "variables": {
+      "material": "polished black lacquer",
+      "pose": "standing with one hand raised in a gesture of reassurance",
+      "expression": "with eyes closed in calm",
+      "scale": "towering",
+      "place": "under the shade of an ancient weeping willow beside a quiet pond",
+      "time": "at twilight",
+      "medium": "woodblock print",
+      "lighting": "the gentle glow of candlelight",
+      "palette": "warm amber and umber",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 769931,
+    "date": "2026-12-20",
+    "tags": [
+      "Serenity",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261220-173313.webp",
+    "displayUrl": "output/display/buddha-20261220-173313.webp"
+  },
+  {
     "id": "buddha-20261219-141832",
     "title": "Sacred Echo #673",
     "imageUrl": "output/buddha-20261219-141832.jpg",
