@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { pageview } from "@vercel/analytics";
 
 const PAGE_SIZE = 12;
 
@@ -186,7 +187,12 @@ export default function App() {
   useEffect(() => {
     if (loading || error) return;
     const url = selectedArt ? pieceUrl(selectedArt.id) : siteRoot().href;
-    if (url !== window.location.href) window.history.replaceState(null, "", url);
+    if (url !== window.location.href) {
+      window.history.replaceState(null, "", url);
+      // replaceState is not seen by Vercel Analytics, so count each opened piece by hand.
+      // Landing on a piece link is already counted by the initial page view.
+      if (selectedArt) pageview({ path: new URL(url).pathname });
+    }
     document.title = selectedArt ? `${selectedArt.title} · ${SITE_TITLE}` : `${SITE_TITLE} | Generative Art Feed`;
   }, [selectedArt, loading, error]);
 
