@@ -2,7 +2,8 @@
 """Generate one Infinite Buddha art piece and add it to public/data/manifest.json.
 
 The prompt is assembled from words in data/vocabulary.json: one word per "slot"
-(material, pose, place, lighting, ...) dropped into PROMPT_TEMPLATE below.
+(material, pose, place, lighting, ...) dropped into PROMPT_TEMPLATE below. Traits of the
+most-opened Buddhas are picked more often (see "popularity" below).
 
     python generate_buddha.py              # generate tonight's piece
     python generate_buddha.py --dry-run 20 # print 20 prompts, no API call, no files written
@@ -17,8 +18,10 @@ import re
 import shutil
 import sys
 import time
-from collections import defaultdict
-from datetime import datetime, timezone
+import urllib.parse
+import urllib.request
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Paths are anchored to this file, so the script works from any working directory.
@@ -28,6 +31,7 @@ THUMB_DIR = OUTPUT_DIR / "thumbs"
 DISPLAY_DIR = OUTPUT_DIR / "display"
 MANIFEST_PATH = ROOT / "public" / "data" / "manifest.json"
 VOCABULARY_PATH = ROOT / "data" / "vocabulary.json"
+VIEWS_PATH = ROOT / "data" / "views.json"  # {piece id: opens in its first week}
 
 MODEL = os.environ.get("BUDDHA_MODEL", "gemini-3.1-flash-image")
 MAX_ATTEMPTS = 3
@@ -55,6 +59,20 @@ TEMPLATE_SLOTS = set(re.findall(r"{(\w+)}", "".join(PROMPT_TEMPLATE)))
 # Chance that one slot borrows a word from the other theme (an organic Buddha in a
 # cosmic place, say) instead of staying strictly on the day's theme.
 CROSSOVER_RATE = 0.1
+
+# Popularity: how strongly visitors' clicks steer the words in these slots.
+POPULAR_SLOTS = ("material", "place", "pose", "medium")
+MAX_BOOST = 3.0  # a favorite word is at most this many times as likely as a normal one
+SURPRISE_RATE = 0.25  # chance that a pick ignores popularity
+REST_PIECES = 3  # a word sits out this many pieces after it was used
+MIN_OPENS = 30  # total opens needed before popularity counts at all
+PRIOR_OPENS = 10  # imaginary average opens per word, so a few clicks cannot crown one
+NEIGHBORS = 10  # each piece is compared with this many pieces before and after it
+
+VERCEL_PROJECT = "theinfinitebuddha"
+COUNTING_SINCE = "2026-12-21"  # opens of single pieces were not counted before this day
+SCORE_DAYS = 8  # publish day plus 7 full days (UTC)
+MAX_LOOKBACK_DAYS = 30  # Vercel's free plan keeps 31 days of analytics
 
 MIME_TO_EXT = {
     "image/png": "png",
@@ -171,12 +189,24 @@ def pick_fresh(options, last_used):
     return random.choice(oldest_first[: max(1, len(options) // 3)])
 
 
+def pick_popular(options, last_used, boosts):
+    """Pick a rested option, favoring popular ones. boosts maps option -> times as likely.
+    A surprise pick treats every rested option alike, but tries never-used ones first.
+    Without popularity data this is pick_fresh."""
+    rested = [o for o in options if last_used.get(o, REST_PIECES) >= REST_PIECES]
+    if not boosts or not rested:
+        return pick_fresh(options, last_used)
+    if random.random() < SURPRISE_RATE:
+        return random.choice([o for o in rested if o not in last_used] or rested)
+    return random.choices(rested, weights=[boosts.get(o, 1.0) for o in rested])[0]
+
+
 def choose_theme(vocab):
     themes = vocab["themes"]
     return random.choices(list(themes), weights=list(themes.values()))[0]
 
 
-def choose_words(vocab, theme, last_used):
+def choose_words(vocab, theme, last_used, boosts):
     """Fill the slots for one prompt. Returns {slot name: word dict}.
 
     Slots are visited in vocabulary order. Each is filled with probability `fill`,
@@ -204,7 +234,7 @@ def choose_words(vocab, theme, last_used):
         if not pool:
             continue
         by_text = {w["text"]: w for w in pool}
-        chosen[name] = by_text[pick_fresh(list(by_text), last_used.get(name, {}))]
+        chosen[name] = by_text[pick_popular(list(by_text), last_used.get(name, {}), boosts.get(name))]
     return chosen
 
 
@@ -223,8 +253,9 @@ def render_prompt(template, values):
     return text.strip()
 
 
-def choose_prompt(manifest, vocab):
+def choose_prompt(manifest, vocab, boosts):
     """Build a prompt whose words were not used recently and whose full text is new.
+    boosts is the result of popular_traits.
     Returns (theme, {slot: text}, prompt)."""
     last_used = {}
     for age, entry in enumerate(manifest):  # newest first, so the first sighting is the latest
@@ -234,7 +265,7 @@ def choose_prompt(manifest, vocab):
 
     for _ in range(100):
         theme = choose_theme(vocab)
-        words = choose_words(vocab, theme, last_used)
+        words = choose_words(vocab, theme, last_used, boosts)
         values = {slot: w["text"] for slot, w in words.items()}
         prompt_text = render_prompt(PROMPT_TEMPLATE, values)
         if prompt_text not in used_prompts:
@@ -254,6 +285,95 @@ def choose_title(manifest):
         if title not in used_titles:
             return title
     raise RuntimeError(f"Ran out of numbers for the title {name!r}.")
+
+
+# --------------------------------------------------------------------------- popularity
+
+
+def fetch_opens(piece_id, first_day, token):
+    """How many visitors opened a piece from first_day on, for SCORE_DAYS days."""
+    query = urllib.parse.urlencode({
+        "projectId": VERCEL_PROJECT,
+        "since": f"{first_day:%Y-%m-%d}T00:00:00Z",
+        "until": f"{first_day + timedelta(days=SCORE_DAYS):%Y-%m-%d}T00:00:00Z",  # not included
+        "filter": f"requestPath eq '/{piece_id}'",
+    })
+    request = urllib.request.Request(
+        f"https://api.vercel.com/v1/query/web-analytics/visits/count?{query}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return int(json.load(response)["data"]["visitors"])
+
+
+def update_views(manifest, views, today):
+    """Add the opens of every piece whose first week is over, and save them. Each piece is
+    fetched once, so what is saved outlives Vercel's 31 days."""
+    token = os.environ.get("VERCEL_ANALYTICS_TOKEN")
+    if not token:
+        print("-> No VERCEL_ANALYTICS_TOKEN set; using the saved view counts only.")
+        return
+    added = 0
+    try:
+        for entry in manifest:
+            piece_id, date = entry.get("id"), entry.get("date", "")
+            if not piece_id or piece_id in views or date < COUNTING_SINCE:
+                continue
+            first_day = datetime.strptime(date, "%Y-%m-%d").date()
+            if SCORE_DAYS <= (today - first_day).days <= MAX_LOOKBACK_DAYS:
+                views[piece_id] = fetch_opens(piece_id, first_day, token)
+                added += 1
+    finally:
+        if added:  # keep what was fetched, even if a later request failed
+            VIEWS_PATH.write_text(json.dumps(views, indent=2) + "\n", encoding="utf-8")
+            print(f"-> View counts added for {added} piece(s)")
+
+
+def trait_boosts(manifest, views):
+    """Turn opens per piece into {slot: {word: times as likely}}, for popular words only.
+
+    A piece is compared with the pieces published around it, not with the whole archive,
+    so words do not look popular just because the site had more visitors that month."""
+    counted = [e for e in manifest if e.get("id") in views and e.get("variables")]
+    opens = [views[e["id"]] for e in counted]
+    if sum(opens) < MIN_OPENS:
+        return {}
+
+    actual, expected = Counter(), Counter()
+    for i, entry in enumerate(counted):
+        nearby = opens[max(0, i - NEIGHBORS) : i + NEIGHBORS + 1]
+        for slot in POPULAR_SLOTS:
+            word = entry["variables"].get(slot)
+            if word:
+                actual[slot, word] += opens[i]
+                expected[slot, word] += sum(nearby) / len(nearby)
+
+    boosts = {}
+    for (slot, word), count in actual.items():
+        ratio = (count + PRIOR_OPENS) / (expected[slot, word] + PRIOR_OPENS)
+        if ratio > 1:
+            boosts.setdefault(slot, {})[word] = min(MAX_BOOST, ratio**2)
+    return boosts
+
+
+def popular_traits(manifest, fetch=True):
+    """Current boosts from visitors' clicks. Popularity is a bonus: if anything goes wrong
+    it warns (shown on the GitHub Actions run) and the words are picked without it."""
+    try:
+        views = json.loads(VIEWS_PATH.read_text(encoding="utf-8"))
+        if fetch:
+            try:
+                update_views(manifest, views, datetime.now(timezone.utc).date())
+            except Exception as exc:  # noqa: BLE001 - go on with the saved counts
+                print(f"::warning::Could not read view counts from Vercel: {type(exc).__name__}: {exc}")
+        boosts = trait_boosts(manifest, views)
+    except Exception as exc:  # noqa: BLE001 - never block tonight's Buddha
+        print(f"::warning::Popularity is off tonight: {type(exc).__name__}: {exc}")
+        return {}
+    ranked = sorted(((b, w) for words in boosts.values() for w, b in words.items()), reverse=True)
+    top = ", ".join(f"{w} ({b:.1f}x)" for b, w in ranked[:5])
+    print(f"-> Popular traits: {top or f'none yet ({sum(views.values())} of {MIN_OPENS} opens needed)'}")
+    return boosts
 
 
 # --------------------------------------------------------------------------- generation
@@ -408,7 +528,7 @@ def generate_art_piece():
 
     client = genai.Client()
 
-    theme, variables, prompt_text = choose_prompt(manifest, vocab)
+    theme, variables, prompt_text = choose_prompt(manifest, vocab, popular_traits(manifest))
     seed = random.randint(100000, 999999)
     now = datetime.now(timezone.utc)  # UTC, so ids and dates match wherever this runs
     date_str = now.strftime("%Y-%m-%d")
@@ -455,8 +575,9 @@ def dry_run(count):
     """Print `count` prompts as if generated on consecutive nights. Nothing is written."""
     manifest = load_manifest()
     vocab = load_vocabulary()
+    boosts = popular_traits(manifest, fetch=False)
     for i in range(count):
-        theme, variables, prompt_text = choose_prompt(manifest, vocab)
+        theme, variables, prompt_text = choose_prompt(manifest, vocab, boosts)
         print(f"[{i + 1:>3}] ({theme}) {prompt_text}")
         # Pretend the piece was published, so freshness rules shape the next one.
         manifest.insert(0, {"prompt": prompt_text, "variables": variables})

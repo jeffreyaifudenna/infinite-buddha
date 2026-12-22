@@ -39,13 +39,16 @@ jobs:
       - name: Generate new art piece
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Optional: reads view counts, so popular traits come up more often. Scoped to
+          # this Vercel project only. Without it, no new counts are added.
+          VERCEL_ANALYTICS_TOKEN: ${{ secrets.VERCEL_ANALYTICS_TOKEN }}
         run: python generate_buddha.py
 
       - name: Commit and push new art
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/output public/data/manifest.json
+          git add public/output public/data/manifest.json data/views.json
           if git diff --staged --quiet; then
             echo "No new art to commit."
             exit 0

@@ -4,6 +4,10 @@ Status: written 2026-10-25 against commit 965a52e. Step 1 of the suggested order
 slot-based `data/vocabulary.json` and template prompt builder) is implemented; the "where
 things stand" section below describes the code before that change. Voting is not started.
 
+Update 2026-12-21: opens of each Buddha now steer material, place, pose and medium (see
+"popularity" in `generate_buddha.py`). That covers the "fitness" idea below without a ballot
+or a database. Voting is still not started.
+
 ## Where things stand today
 
 - The site is static (Vite + React) hosted on Vercel. There is no server, no database and no
