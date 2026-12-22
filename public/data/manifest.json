@@ -1,5 +1,31 @@
 [
   {
+    "id": "buddha-20261222-155654",
+    "title": "Grounded Earth #486",
+    "imageUrl": "output/buddha-20261222-155654.jpg",
+    "prompt": "A gouache illustration of a knee-high pale birch-wood Buddha portrayed as the laughing Buddha, round-bellied and joyful, in a bright, empty room with pale plaster walls on a slow Sunday morning with steam rising from a cup of tea nearby. Lit by soft, bright light from one side.",
+    "theme": "morning",
+    "variables": {
+      "material": "pale birch-wood",
+      "figure": "portrayed as the laughing Buddha, round-bellied and joyful",
+      "scale": "knee-high",
+      "place": "in a bright, empty room with pale plaster walls",
+      "time": "on a slow Sunday morning",
+      "atmosphere": "with steam rising from a cup of tea nearby",
+      "medium": "gouache illustration",
+      "lighting": "soft, bright light from one side"
+    },
+    "seed": 359626,
+    "date": "2026-12-22",
+    "tags": [
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261222-155654.webp",
+    "displayUrl": "output/display/buddha-20261222-155654.webp"
+  },
+  {
     "id": "buddha-20261221-175833",
     "title": "Soft Morning #118",
     "imageUrl": "output/buddha-20261221-175833.jpg",
