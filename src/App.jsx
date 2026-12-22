@@ -294,6 +294,10 @@ export default function App() {
   }
 
   const heroPiece = artworks.length > 0 ? artworks[0] : null;
+  const heroLabel =
+    !heroPiece || heroPiece.date === todayKey()
+      ? "Buddha generated Today"
+      : `Buddha generated ${formatDate(heroPiece.date) || "Today"}`;
   const gridPieces = artworks.length > 1 ? artworks.slice(1, visibleCount + 1) : [];
   const hasMore = visibleCount + 1 < artworks.length;
 
@@ -358,13 +362,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSelectedArt(heroPiece)}
-              aria-label={`View ${heroPiece.title}`}
+              aria-label={`${heroLabel}: view ${heroPiece.title}`}
               className="block w-full aspect-square overflow-hidden bg-buddha-card rounded-lg border border-[#1f232d] shadow-2xl cursor-pointer group relative transition-all duration-300 hover:border-buddha-gold focus-visible:border-buddha-gold focus-visible:outline-none hover:shadow-[0_0_25px_rgba(212,175,55,0.3)]"
             >
               <div className="absolute top-4 left-4 z-20 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-md border border-buddha-gold/40 text-buddha-gold text-xs font-mono tracking-widest uppercase shadow-lg">
-                {heroPiece.date === todayKey()
-                  ? "Buddha generated Today"
-                  : `Buddha generated ${formatDate(heroPiece.date) || "Today"}`}
+                {heroLabel}
               </div>
 
               <img
@@ -386,7 +388,7 @@ export default function App() {
                 type="button"
                 key={art.id}
                 onClick={() => setSelectedArt(art)}
-                aria-label={`View ${art.title}`}
+                aria-label={`${formatDate(art.date)}: view ${art.title}`}
                 className="block w-full relative aspect-square overflow-hidden bg-buddha-card border border-[#1f232d] group cursor-pointer transition-all duration-300 hover:border-buddha-gold focus-visible:border-buddha-gold focus-visible:outline-none hover:shadow-[0_0_25px_rgba(212,175,55,0.3)] z-10 hover:z-20 focus-visible:z-20"
               >
                 <img
@@ -474,7 +476,10 @@ export default function App() {
                 </div>
                 <div>
                   <h2 className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-1">Generation Prompt</h2>
-                  <p className="text-gray-300 text-xs font-mono bg-buddha-dark p-3 rounded-lg border border-[#1f232d] leading-relaxed max-h-40 overflow-y-auto">
+                  <p
+                    tabIndex={0}
+                    className="text-gray-300 text-xs font-mono bg-buddha-dark p-3 rounded-lg border border-[#1f232d] leading-relaxed max-h-40 overflow-y-auto"
+                  >
                     {selectedArt.prompt}
                   </p>
                 </div>
