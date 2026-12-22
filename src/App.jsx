@@ -49,7 +49,7 @@ function DateBadge({ date, className = "" }) {
   return (
     <time
       dateTime={date}
-      className={`absolute top-2 left-1/2 -translate-x-1/2 z-20 pointer-events-none whitespace-nowrap bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded text-buddha-gold text-[10px] font-mono tracking-widest uppercase ${className}`}
+      className={`absolute top-2 left-1/2 -translate-x-1/2 z-20 pointer-events-none whitespace-nowrap bg-black/80 backdrop-blur-sm px-2.5 py-1 rounded text-buddha-gold text-[10px] font-mono tracking-widest uppercase ${className}`}
     >
       {label}
     </time>
@@ -188,10 +188,13 @@ export default function App() {
     if (loading || error) return;
     const url = selectedArt ? pieceUrl(selectedArt.id) : siteRoot().href;
     if (url !== window.location.href) {
+      const path = new URL(url).pathname;
+      const isNewPage = path !== window.location.pathname;
       window.history.replaceState(null, "", url);
       // replaceState is not seen by Vercel Analytics, so count each opened piece by hand.
-      // Landing on a piece link is already counted by the initial page view.
-      if (selectedArt) pageview({ path: new URL(url).pathname });
+      // Landing on a piece link (even one with ?fbclid=... added) is already counted by
+      // the initial page view.
+      if (selectedArt && isNewPage) pageview({ path });
     }
     document.title = selectedArt ? `${selectedArt.title} · ${SITE_TITLE}` : `${SITE_TITLE} | Generative Art Feed`;
   }, [selectedArt, loading, error]);
@@ -225,6 +228,11 @@ export default function App() {
   }, [Boolean(selectedArt), artworks]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onSwipeStart = (e) => {
+    // Two fingers, or one finger on a zoomed-in page, means zooming or panning.
+    if (e.touches.length > 1 || window.visualViewport?.scale > 1) {
+      touchStartRef.current = null;
+      return;
+    }
     const t = e.touches[0];
     touchStartRef.current = { x: t.clientX, y: t.clientY };
   };
@@ -353,7 +361,7 @@ export default function App() {
               aria-label={`View ${heroPiece.title}`}
               className="block w-full aspect-square overflow-hidden bg-buddha-card rounded-lg border border-[#1f232d] shadow-2xl cursor-pointer group relative transition-all duration-300 hover:border-buddha-gold focus-visible:border-buddha-gold focus-visible:outline-none hover:shadow-[0_0_25px_rgba(212,175,55,0.3)]"
             >
-              <div className="absolute top-4 left-4 z-20 bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-md border border-buddha-gold/40 text-buddha-gold text-xs font-mono tracking-widest uppercase shadow-lg">
+              <div className="absolute top-4 left-4 z-20 bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-md border border-buddha-gold/40 text-buddha-gold text-xs font-mono tracking-widest uppercase shadow-lg">
                 {heroPiece.date === todayKey()
                   ? "Buddha generated Today"
                   : `Buddha generated ${formatDate(heroPiece.date) || "Today"}`}

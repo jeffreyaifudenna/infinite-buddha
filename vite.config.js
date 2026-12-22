@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react"
 
 const SITE_NAME = "The Infinite Buddha"
 const SITE_DESCRIPTION =
-  "A new AI-generated Buddha every day, rendered in stone, wood and soft natural light."
+  "A new AI-generated Buddha every day, from carved stone and living moss to paper, clouds and starlight."
 
 // Absolute site URL for link previews (og:image must be absolute). Set SITE_URL to
 // override; on Vercel it falls back to the project's production domain.
