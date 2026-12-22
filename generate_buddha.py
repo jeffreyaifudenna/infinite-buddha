@@ -56,8 +56,9 @@ PROMPT_TEMPLATE = (
 )
 TEMPLATE_SLOTS = set(re.findall(r"{(\w+)}", "".join(PROMPT_TEMPLATE)))
 
-# Chance that one slot borrows a word from another theme (a crocheted Buddha in a zen
-# garden, say) instead of staying strictly on the day's theme.
+# Chance that one random slot may also draw from the other themes (a crocheted Buddha in
+# a zen garden, say). That slot is often empty or picks an on-theme word anyway, so only
+# about 3% of nights end up with an off-theme word.
 CROSSOVER_RATE = 0.1
 
 # Popularity: how strongly visitors' clicks steer the words in these slots.
@@ -90,12 +91,13 @@ TITLES = [
     "Simple Life", "Rooted Stillness", "Grounded Earth", "Quantum Silence", "Sacred Echo"
 ]
 
-# Tags are derived from the keywords in the final prompt.
+# Tags are derived from these keywords in the final prompt, or only in the slots that
+# TAG_SLOTS lists ("a soft, compassionate expression" is not Soft Light).
 TAG_KEYWORDS = {
     "Serenity": ("serene", "peaceful", "calm", "tranquil", "quiet", "stillness"),
     "Grounded Nature": (
-        "natural", "moss", "stream", "forest", "stone", "wood",
-        "earth", "pine", "garden", "river", "leaves", "meadow", "oak", "cedar", "bamboo"
+        "moss", "stream", "forest", "stone", "wood", "pine", "garden", "river", "leaves",
+        "meadow", "oak", "cedar", "bamboo", "pond", "lake", "hillside", "ferns"
     ),
     "Plant-Based": (
         "living moss", "willow-branch", "boxwood-topiary", "ivy-grown", "flower-petal", "succulent-planted",
@@ -109,6 +111,10 @@ TAG_KEYWORDS = {
     "Soft Light": ("morning", "sunlight", "dawn", "soft", "warm", "diffused", "golden hour"),
     "Painted": ("painting", "watercolor", "gouache", "woodblock", "charcoal", "ink wash", "botanical illustration", "pastel drawing"),
 }
+TAG_SLOTS = {
+    "Hand-Crafted": ("material", "pose"),
+    "Soft Light": ("time", "atmosphere", "lighting"),
+}
 
 
 def _has_word(text, word):
@@ -116,9 +122,13 @@ def _has_word(text, word):
     return re.search(rf"(?<![\w-]){re.escape(word)}(?![\w-])", text) is not None
 
 
-def derive_tags(prompt_text):
-    text = prompt_text.lower()
-    tags = [tag for tag, words in TAG_KEYWORDS.items() if any(_has_word(text, w) for w in words)]
+def derive_tags(prompt_text, variables):
+    tags = []
+    for tag, words in TAG_KEYWORDS.items():
+        slots = TAG_SLOTS.get(tag)
+        text = " | ".join(variables.get(s, "") for s in slots) if slots else prompt_text
+        if any(_has_word(text.lower(), w) for w in words):
+            tags.append(tag)
     return tags + ["AI Art"]
 
 
@@ -389,8 +399,9 @@ def popular_traits(manifest, fetch=True):
         print(f"::warning::Popularity is off tonight: {type(exc).__name__}: {exc}")
         return {}
     ranked = sorted(((b, w) for words in boosts.values() for w, b in words.items()), reverse=True)
-    top = ", ".join(f"{w} ({b:.1f}x)" for b, w in ranked[:5])
-    print(f"-> Popular traits: {top or f'none yet ({sum(views.values())} of {MIN_OPENS} opens needed)'}")
+    opens = sum(views.values())
+    none = f"none yet ({opens} of {MIN_OPENS} opens needed)" if opens < MIN_OPENS else "none stand out yet"
+    print(f"-> Popular traits: {', '.join(f'{w} ({b:.1f}x)' for b, w in ranked[:5]) or none}")
     return boosts
 
 
@@ -422,7 +433,7 @@ def _status_code(exc):
 
 def is_retryable(exc):
     """True for errors a retry may fix: timeouts, 429, 5xx and network failures.
-    False for other 4xx (bad key, unknown model, blocked prompt) and anything unknown."""
+    False for other 4xx (bad key, unknown model) and anything unknown."""
     if isinstance(exc, NoImageError):
         return True  # the model sometimes answers with text only; a new attempt can work
     code = _status_code(exc)
@@ -579,7 +590,7 @@ def generate_art_piece():
         "variables": variables,
         "seed": seed,
         "date": date_str,
-        "tags": derive_tags(prompt_text),
+        "tags": derive_tags(prompt_text, variables),
     }
     if has_thumb:
         entry["thumbUrl"] = f"output/thumbs/{webp_name}"

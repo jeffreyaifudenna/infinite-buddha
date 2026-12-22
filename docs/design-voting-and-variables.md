@@ -217,8 +217,8 @@ Geographic photography, ink wash painting"). Three guards:
 3. **Sentence assembly.** Two ways to turn slot values into a prompt:
    - **Template** (deterministic, free; this is what is implemented): a short descriptive
      paragraph rather than a keyword list, since Gemini's image models follow prose better.
-     `"A {medium} of a {scale} {lineage} {material} Buddha {pose} {expression}, {place} {time}
-     {atmosphere} {companions}. Lit by {lighting}. A palette of {palette}. {camera}. {finish}."`
+     `"A {medium} of a {scale} {lineage} {material} Buddha {figure}, {pose} {expression}, {place}
+     {time} {atmosphere}, {companions}. Lit by {lighting}. A palette of {palette}. {camera}. {finish}."`
      Empty slots are dropped, a sentence with no filled slot is dropped whole, and articles,
      commas and capitals are tidied. Fully auditable.
    - **LLM composition** (one extra cheap text call): give Gemini Flash the slot values and ask

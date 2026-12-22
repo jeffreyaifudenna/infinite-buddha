@@ -58,7 +58,7 @@
         { "text": "carved pink rock-salt", "themes": ["organic", "morning", "daydream"], "excludes": ["#wet"] },
         { "text": "honey-colored amber", "themes": ["organic", "cosmic"], "excludes": ["#print"] },
         { "text": "rough geode-crystal", "themes": ["organic", "cosmic"], "excludes": ["#print"] },
-        { "text": "clear carved-ice", "themes": ["organic", "morning"], "excludes": ["#print", "#hot", "#summer"] },
+        { "text": "clear carved-ice", "themes": ["organic", "morning"], "excludes": ["#print", "#hot", "#summer", "place:beside a steaming hot spring among dark rocks"] },
 
         { "text": "living moss", "themes": ["living"], "is": ["plant"] },
         { "text": "woven willow-branch", "themes": ["living"], "is": ["plant"] },
@@ -112,7 +112,7 @@
       "fill": 0.55,
       "words": [
         { "text": "portrayed as the Medicine Buddha holding a small bowl of healing herbs", "is": ["fullbody"], "excludes": ["pose"] },
-        { "text": "portrayed as Maitreya, the future Buddha, seated with both feet on the ground", "is": ["fullbody"], "excludes": ["pose"] },
+        { "text": "portrayed as Maitreya, the future Buddha, seated with both feet on the ground", "is": ["fullbody"], "excludes": ["pose", "#sky", "#water"] },
         { "text": "portrayed as the laughing Buddha, round-bellied and joyful", "themes": ["living", "morning", "everyday", "daydream"], "is": ["fullbody"], "excludes": ["pose", "expression", "lineage"] },
         { "text": "portrayed as the fasting Buddha, very thin and seated in deep stillness", "themes": ["organic", "morning"], "is": ["fullbody"], "excludes": ["pose", "#joyful"] },
         { "text": "portrayed as the newborn Buddha, a small robed child standing with one arm raised to the sky", "themes": ["living", "morning", "everyday", "daydream"], "is": ["fullbody", "standing"], "excludes": ["pose", "expression", "#large"] },
@@ -127,7 +127,7 @@
         { "text": "teaching a small circle of attentive animals", "themes": ["living", "daydream"], "is": ["fullbody"], "excludes": ["companions", "#nogathering"] },
         { "text": "with flowers blooming from its shoulders and hair", "themes": ["living", "daydream"], "excludes": ["#winter"] },
         { "text": "slowly merging with the roots and leaves around it", "themes": ["organic", "living"], "excludes": ["#indoors", "#open", "#standing", "pose:carved in relief"] },
-        { "text": "simplified into smooth, rounded shapes with barely hinted features", "themes": ["morning", "everyday", "daydream"], "excludes": ["expression", "lineage"] }
+        { "text": "simplified into smooth, rounded shapes with barely hinted features", "themes": ["morning", "everyday", "daydream"], "excludes": ["expression", "lineage", "finish"] }
       ]
     },
     {
@@ -174,7 +174,7 @@
         { "text": "life-sized", "themes": ["organic", "living", "morning", "cosmic"], "is": ["large"], "excludes": ["#tabletop"] },
         { "text": "monumental", "themes": ["organic", "living", "daydream", "cosmic"], "is": ["large"], "excludes": ["#tabletop"] },
         { "text": "towering", "themes": ["organic", "living", "daydream", "cosmic"], "is": ["large"], "excludes": ["#tabletop"] },
-        { "text": "knee-high", "themes": ["organic", "living", "morning", "everyday"] },
+        { "text": "knee-high", "themes": ["organic", "living", "morning", "everyday"], "excludes": ["#tabletop"] },
         { "text": "palm-sized", "themes": ["organic", "living", "morning", "everyday", "daydream"], "is": ["small"] },
         { "text": "miniature", "themes": ["organic", "living", "morning", "everyday", "daydream"], "is": ["small"] }
       ]
@@ -272,7 +272,7 @@
         { "text": "inside an ancient cosmic cathedral of starlit stained glass etched with sacred geometry", "themes": ["cosmic"], "is": ["indoors", "shade"] },
         { "text": "inside a bioluminescent crystal cavern threaded with pulsing ley lines", "themes": ["cosmic"], "is": ["indoors", "shade"] },
         { "text": "at the center of a vast rotating mandala of light", "themes": ["cosmic"], "is": ["open", "sky"] },
-        { "text": "on a mirror-still black sea beneath a sky of slow-turning galaxies", "themes": ["cosmic"], "is": ["open", "dark"] },
+        { "text": "on a mirror-still black sea beneath a sky of slow-turning galaxies", "themes": ["cosmic"], "is": ["open", "dark", "water"] },
         { "text": "on the quiet surface of the moon with Earth rising behind", "themes": ["cosmic"], "is": ["open", "sky", "dark", "airless"] },
         { "text": "on a ring of drifting stones around a giant planet", "themes": ["cosmic"], "is": ["open", "sky", "dark", "airless"] }
       ]
@@ -283,7 +283,7 @@
       "words": [
         { "text": "at first light", "excludes": ["#airless", "#sunny"] },
         { "text": "at dawn", "excludes": ["#airless", "#sunny"] },
-        { "text": "in the golden hour", "is": ["day"], "excludes": ["#dark"] },
+        { "text": "in the golden hour", "is": ["day"], "excludes": ["#dark", "place:inside a bioluminescent crystal cavern threaded with pulsing ley lines", "place:inside an ancient cosmic cathedral of starlit stained glass etched with sacred geometry"] },
         { "text": "under an overcast midday sky", "themes": ["organic", "living"], "is": ["day", "overcast"], "excludes": ["#dark", "#sunny", "#indoors"] },
         { "text": "in the late afternoon", "themes": ["organic", "living", "everyday"], "is": ["day"], "excludes": ["#dark"] },
         { "text": "on a clear, bright morning", "themes": ["organic", "living", "morning", "everyday", "daydream"], "is": ["day", "sunny"], "excludes": ["#dark", "#rainy"] },
@@ -294,7 +294,7 @@
         { "text": "in the blue hour before sunrise", "themes": ["organic", "everyday"], "is": ["dark"], "excludes": ["#sunny"] },
         { "text": "under a full moon", "themes": ["organic", "living"], "is": ["dark"], "excludes": ["#sunny", "#indoors", "#wet"] },
         { "text": "late at night with the city lights on", "themes": ["everyday"], "is": ["dark"], "excludes": ["#sunny"] },
-        { "text": "in endless starlit night", "themes": ["cosmic"], "is": ["dark"], "excludes": ["#sunny", "#wet"] }
+        { "text": "in endless starlit night", "themes": ["cosmic"], "is": ["dark"], "excludes": ["#sunny", "#wet", "place:inside a bioluminescent crystal cavern threaded with pulsing ley lines"] }
       ]
     },
     {
@@ -302,10 +302,10 @@
       "fill": 0.5,
       "words": [
         { "text": "in soft drifting mist", "themes": ["organic", "living", "morning", "daydream", "cosmic"], "excludes": ["#indoors", "#sunny", "#airless"] },
-        { "text": "as light rain falls", "themes": ["organic", "living", "everyday"], "is": ["wet"], "excludes": ["#indoors", "#sunny", "#hot", "#winter"] },
-        { "text": "in gently falling snow", "themes": ["organic", "morning"], "is": ["wet", "winter"], "excludes": ["#indoors", "#sunny", "#hot", "#spring", "#summer", "#autumn"] },
+        { "text": "as light rain falls", "themes": ["organic", "living", "everyday"], "is": ["wet"], "excludes": ["#indoors", "#sunny", "#hot", "#winter", "place:on a mirror-flat salt pan reflecting a pale aurora"] },
+        { "text": "in gently falling snow", "themes": ["organic", "morning"], "is": ["wet", "winter"], "excludes": ["#indoors", "#sunny", "#hot", "#spring", "#summer", "#autumn", "place:on a mirror-flat salt pan reflecting a pale aurora"] },
         { "text": "with incense smoke curling upward", "themes": ["organic", "morning", "everyday", "cosmic"], "excludes": ["#airless"] },
-        { "text": "in clear still air", "excludes": ["#rainy", "#airless"] },
+        { "text": "in clear still air", "excludes": ["#rainy", "#airless", "place:on a windswept coastal cliff above a calm sea"] },
         { "text": "in fresh, clean air after rain", "themes": ["living", "morning"], "excludes": ["#indoors", "#hot", "#winter"] },
         { "text": "among falling cherry blossoms", "themes": ["organic", "living", "morning", "daydream"], "is": ["spring"], "excludes": ["#indoors", "#hot", "#autumn", "#winter", "#summer"] },
         { "text": "among drifting autumn leaves", "themes": ["organic"], "is": ["autumn"], "excludes": ["#indoors", "#hot", "#spring", "#summer", "#winter"] },
@@ -331,12 +331,12 @@
         { "text": "with floating paper lanterns", "themes": ["organic", "daydream"], "excludes": ["#sunny", "#wet"] },
         { "text": "with a sparrow perched on its shoulder", "themes": ["organic", "living", "morning", "everyday"], "excludes": ["#small", "pose:carved in relief", "pose:shown as a head only", "pose:shown as a pair of hands resting in the meditation gesture"] },
         { "text": "with a single flower laid before it", "excludes": ["#airless"] },
-        { "text": "with a small pool of koi at its feet", "themes": ["organic", "living"], "excludes": ["#indoors", "#small", "#hot", "#partial", "#winter"] },
+        { "text": "with a small pool of koi at its feet", "themes": ["organic", "living"], "excludes": ["#indoors", "#small", "#hot", "#partial", "#winter", "place:on a weathered wooden dock over a glassy lake", "place:on a mirror-flat salt pan reflecting a pale aurora", "place:beside a steaming hot spring among dark rocks"] },
         { "text": "with a cat curled up asleep beside it", "themes": ["everyday", "morning"], "excludes": ["#open"] },
         { "text": "with a cup of tea set before it", "themes": ["everyday", "morning"], "excludes": ["#large", "atmosphere:with steam rising from a cup of tea nearby"] },
         { "text": "with a folded paper crane beside it", "themes": ["everyday", "morning", "daydream"], "excludes": ["#wet"] },
         { "text": "with a small fox asleep beside it", "themes": ["living", "daydream"], "excludes": ["#indoors", "#small", "#sky", "#hot"] },
-        { "text": "with small mushrooms growing around its base", "themes": ["living"], "excludes": ["#winter"] },
+        { "text": "with small mushrooms growing around its base", "themes": ["living"], "excludes": ["#winter", "#water"] },
         { "text": "with a hummingbird hovering close by", "themes": ["living", "daydream"], "excludes": ["#dark", "#winter"] },
         { "text": "with orbiting rings of light", "themes": ["cosmic"] }
       ]
@@ -404,8 +404,8 @@
         { "text": "peach, mint and lilac", "themes": ["daydream"] },
         { "text": "coral and turquoise", "themes": ["daydream"] },
         { "text": "soft pastels", "themes": ["morning", "daydream"] },
-        { "text": "near-monochrome greys with a single warm accent", "themes": ["organic", "cosmic"] },
-        { "text": "black and gold", "themes": ["organic", "cosmic"] },
+        { "text": "near-monochrome greys with a single warm accent", "themes": ["organic", "cosmic"], "excludes": ["medium:documentary photograph with natural colors", "time:at midday under a clear blue sky", "place:among rippled red desert dunes"] },
+        { "text": "black and gold", "themes": ["organic", "cosmic"], "excludes": ["medium:documentary photograph with natural colors", "time:at midday under a clear blue sky"] },
         { "text": "gold and iridescent teal", "themes": ["cosmic"] },
         { "text": "deep indigo and gold", "themes": ["cosmic"] }
       ]
@@ -414,11 +414,11 @@
       "name": "camera",
       "fill": 0.5,
       "words": [
-        { "text": "shot on a 35mm lens with shallow depth of field" },
+        { "text": "shot on a 35mm lens with shallow depth of field", "excludes": ["finish:sharp focus with fine detail throughout"] },
         { "text": "a close macro view of the face", "excludes": ["#fullbody", "companions", "figure"] },
         { "text": "a wide establishing shot", "excludes": ["#small", "#tabletop"] },
         { "text": "a low angle looking up at the figure" },
-        { "text": "seen from directly overhead", "excludes": ["#standing", "#partial"] },
+        { "text": "seen from directly overhead", "excludes": ["#standing", "#partial", "figure:seated beneath the raised hoods of a many-headed serpent", "place:on a shelf in a quiet laundromat", "place:on a bookshelf between well-read paperbacks", "place:on the quiet surface of the moon with Earth rising behind", "place:on a mirror-still black sea beneath a sky of slow-turning galaxies"] },
         { "text": "a medium shot at eye level" }
       ]
     },
