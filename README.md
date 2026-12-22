@@ -10,10 +10,22 @@ Open source under the MIT License.
 
 ## How a Buddha is made
 
-Every night `generate_buddha.py` picks a theme (organic or cosmic), fills a set of slots
-(material, pose, place, time of day, medium, lighting, ...) with words from
-`data/vocabulary.json`, writes them into a short descriptive paragraph and asks Gemini for the image.
-Edit the JSON to add words; preview the results without spending an API call:
+Every night `generate_buddha.py` picks a mood, fills a set of slots (material, kind of Buddha,
+pose, place, time of day, medium, lighting, ...) with words from `data/vocabulary.json` that fit
+it, writes them into a short descriptive paragraph and asks Gemini for the image.
+
+| Mood | Feel | Share of nights |
+|---|---|---|
+| organic | old temple garden: stone, wood, clay, sand, salt | 19% |
+| living | made of plants: moss, willow, petals, roots | 19% |
+| morning | bright, white and airy | 12% |
+| everyday | city and home: windowsill, noodle shop, bus stop | 12% |
+| daydream | playful: paper, felt, clouds, sea-glass | 12% |
+| cosmic | space and light | 25% |
+
+Edit the JSON to add words or change these shares. Words that would clash (moonlight and
+sunshine, snow and cherry blossoms) block each other through its `is` and `excludes` lists.
+Preview the results without spending an API call:
 
 ```bash
 python generate_buddha.py --dry-run 20

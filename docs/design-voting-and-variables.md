@@ -6,7 +6,8 @@ things stand" section below describes the code before that change. Voting is not
 
 Update 2026-12-21: opens of each Buddha now steer material, place, pose and medium (see
 "popularity" in `generate_buddha.py`). That covers the "fitness" idea below without a ballot
-or a database. Voting is still not started.
+or a database. Voting is still not started. The two themes in Part 2 became six moods, and a
+"figure" slot (Medicine Buddha, laughing Buddha, ...) was added; see `data/vocabulary.json`.
 
 ## Where things stand today
 

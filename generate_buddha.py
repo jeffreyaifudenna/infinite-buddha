@@ -47,7 +47,7 @@ JPEG_QUALITY = 80  # ~200 KB at 1024px; only used for link previews and as a fal
 # filled is dropped whole, and render_prompt tidies spaces, commas and articles.
 # Words carry their own prepositions ("at dawn", "with koi gliding...").
 PROMPT_TEMPLATE = (
-    "A {medium} of a {scale} {lineage} {material} Buddha {pose} {expression}",
+    "A {medium} of a {scale} {lineage} {material} Buddha {figure}, {pose} {expression}",
     ", {place} {time} {atmosphere}, {companions}.",
     " Lit by {lighting}.",
     " A palette of {palette}.",
@@ -56,8 +56,8 @@ PROMPT_TEMPLATE = (
 )
 TEMPLATE_SLOTS = set(re.findall(r"{(\w+)}", "".join(PROMPT_TEMPLATE)))
 
-# Chance that one slot borrows a word from the other theme (an organic Buddha in a
-# cosmic place, say) instead of staying strictly on the day's theme.
+# Chance that one slot borrows a word from another theme (a crocheted Buddha in a zen
+# garden, say) instead of staying strictly on the day's theme.
 CROSSOVER_RATE = 0.1
 
 # Popularity: how strongly visitors' clicks steer the words in these slots.
@@ -97,10 +97,17 @@ TAG_KEYWORDS = {
         "natural", "moss", "stream", "forest", "stone", "wood",
         "earth", "pine", "garden", "river", "leaves", "meadow", "oak", "cedar", "bamboo"
     ),
-    "Hand-Crafted": ("carved", "ceramic", "terracotta", "bronze", "sculpture", "chiseled", "granite", "sandstone"),
+    "Plant-Based": (
+        "living moss", "willow-branch", "boxwood-topiary", "ivy-grown", "flower-petal", "succulent-planted",
+        "tree-root", "mushroom-and-bark", "wheat-straw", "autumn-leaf", "fern-and-wildflower"
+    ),
+    "Hand-Crafted": (
+        "carved", "ceramic", "terracotta", "bronze", "sculpture", "chiseled", "granite", "sandstone",
+        "stoneware", "hand-painted", "crocheted", "hand-felted", "origami", "cut-paper", "blown-glass"
+    ),
     "Sacred Geometry": ("low-poly", "geometry", "wireframe", "crystalline", "prismatic", "mandala", "holographic"),
     "Soft Light": ("morning", "sunlight", "dawn", "soft", "warm", "diffused", "golden hour"),
-    "Painted": ("painting", "watercolor", "gouache", "woodblock", "charcoal", "ink wash"),
+    "Painted": ("painting", "watercolor", "gouache", "woodblock", "charcoal", "ink wash", "botanical illustration", "pastel drawing"),
 }
 
 
@@ -135,6 +142,11 @@ def load_vocabulary():
 
     slots = vocab.get("slots") or []
     slot_names = [s.get("name") for s in slots]
+    excludable = set(slot_names)  # everything an exclusion may name, retired words included
+    for slot in slots:
+        for word in slot.get("words", []):
+            excludable.add(f"{slot.get('name')}:{word.get('text')}")
+            excludable.update(f"#{label}" for label in word.get("is", []))
     for name in TEMPLATE_SLOTS - set(slot_names):
         problems.append(f"template uses slot {{{name}}} which is not in the vocabulary")
 
@@ -153,11 +165,12 @@ def load_vocabulary():
             if not text or not isinstance(text, str):
                 problems.append(f"slot '{name}': every word needs a 'text'")
                 continue
-            if not word.get("themes") or any(t not in themes for t in word["themes"]):
+            word.setdefault("themes", list(themes))  # no themes listed = fits every theme
+            if not word["themes"] or any(t not in themes for t in word["themes"]):
                 problems.append(f"'{text}': themes must be a non-empty subset of {sorted(themes)}")
             for ex in word.get("excludes", []):
-                if ex.split(":", 1)[0] not in slot_names:
-                    problems.append(f"'{text}': exclusion '{ex}' names an unknown slot")
+                if ex not in excludable:
+                    problems.append(f"'{text}': exclusion '{ex}' matches no slot, word or label")
 
     if problems:
         raise SystemExit(f"{VOCABULARY_PATH.name} has problems:\n  - " + "\n  - ".join(problems))
@@ -166,15 +179,20 @@ def load_vocabulary():
 
 def conflicts(word, slot_name, chosen):
     """True if `word` (from slot `slot_name`) is excluded by, or itself excludes, any
-    already chosen word. An exclusion is a slot name ("camera") or "slot:text"."""
+    already chosen word. An exclusion is a slot name ("camera"), one word ("slot:text")
+    or a label ("#dark"), which matches every word that lists it under "is"."""
 
-    def excluded(excludes, other_slot, other_text):
-        return other_slot in excludes or f"{other_slot}:{other_text}" in excludes
+    def excluded(excludes, other_slot, other):
+        return (
+            other_slot in excludes
+            or f"{other_slot}:{other['text']}" in excludes
+            or any(f"#{label}" in excludes for label in other.get("is", ()))
+        )
 
     for other_slot, other in chosen.items():
-        if excluded(word.get("excludes", ()), other_slot, other["text"]):
+        if excluded(word.get("excludes", ()), other_slot, other):
             return True
-        if excluded(other.get("excludes", ()), slot_name, word["text"]):
+        if excluded(other.get("excludes", ()), slot_name, word):
             return True
     return False
 
@@ -211,8 +229,8 @@ def choose_words(vocab, theme, last_used, boosts):
 
     Slots are visited in vocabulary order. Each is filled with probability `fill`,
     from words that fit the day's theme and do not conflict with words already chosen.
-    One slot may cross over to the other theme. A slot with fill 1 is always filled,
-    falling back to off-theme words if it must."""
+    One slot may cross over to another theme. A slot with fill 1 is filled
+    (off-theme if it must be) unless an earlier word excludes the whole slot."""
     other_themes = [t for t in vocab["themes"] if t != theme]
     slot_names = [s["name"] for s in vocab["slots"]]
     crossover = random.choice(slot_names) if other_themes and random.random() < CROSSOVER_RATE else None
