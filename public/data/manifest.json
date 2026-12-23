@@ -1,5 +1,31 @@
 [
   {
+    "id": "buddha-20261223-155131",
+    "title": "Peaceful Valley #533",
+    "imageUrl": "output/buddha-20261223-155131.jpg",
+    "prompt": "A bright, airy photograph of a Javanese frosted alabaster Buddha, holding an alms bowl in both hands, on a white windowsill with sheer linen curtains on a clear, bright morning. Lit by airy, even daylight. A palette of white, cream and pale blue. Richly detailed down to the smallest surface.",
+    "theme": "morning",
+    "variables": {
+      "material": "frosted alabaster",
+      "pose": "holding an alms bowl in both hands",
+      "lineage": "Javanese",
+      "place": "on a white windowsill with sheer linen curtains",
+      "time": "on a clear, bright morning",
+      "medium": "bright, airy photograph",
+      "lighting": "airy, even daylight",
+      "palette": "white, cream and pale blue",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 279128,
+    "date": "2026-12-23",
+    "tags": [
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261223-155131.webp",
+    "displayUrl": "output/display/buddha-20261223-155131.webp"
+  },
+  {
     "id": "buddha-20261222-155654",
     "title": "Grounded Earth #486",
     "imageUrl": "output/buddha-20261222-155654.jpg",
