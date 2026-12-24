@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20261224-154534",
+    "title": "Mossy Stone #255",
+    "imageUrl": "output/buddha-20261224-154534.jpg",
+    "prompt": "A soft pastel drawing of a miniature Nepalese candy-colored resin Buddha portrayed as Maitreya, the future Buddha, seated with both feet on the ground, with its face lifted toward the light, in an old library where books drift like birds at first light with soap bubbles floating by. Lit by light glowing from within the figure. A palette of coral and turquoise.",
+    "theme": "daydream",
+    "variables": {
+      "material": "candy-colored resin",
+      "figure": "portrayed as Maitreya, the future Buddha, seated with both feet on the ground",
+      "expression": "with its face lifted toward the light",
+      "scale": "miniature",
+      "lineage": "Nepalese",
+      "place": "in an old library where books drift like birds",
+      "time": "at first light",
+      "atmosphere": "with soap bubbles floating by",
+      "medium": "soft pastel drawing",
+      "lighting": "light glowing from within the figure",
+      "palette": "coral and turquoise"
+    },
+    "seed": 348144,
+    "date": "2026-12-24",
+    "tags": [
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261224-154534.webp",
+    "displayUrl": "output/display/buddha-20261224-154534.webp"
+  },
+  {
     "id": "buddha-20261223-155131",
     "title": "Peaceful Valley #533",
     "imageUrl": "output/buddha-20261223-155131.jpg",
