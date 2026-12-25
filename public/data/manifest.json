@@ -1,5 +1,34 @@
 [
   {
+    "id": "buddha-20261225-154845",
+    "title": "Rooted Harmony #396",
+    "imageUrl": "output/buddha-20261225-154845.jpg",
+    "prompt": "A botanical illustration on cream paper of a living tree-root Buddha, seated on a giant open lotus flower, among the great roots of a banyan tree at midday under a clear blue sky with butterflies drifting past, with small mushrooms growing around its base. Lit by sunlight glowing through leaves and petals. A palette of petal pink and moss green.",
+    "theme": "living",
+    "variables": {
+      "material": "living tree-root",
+      "pose": "seated on a giant open lotus flower",
+      "place": "among the great roots of a banyan tree",
+      "time": "at midday under a clear blue sky",
+      "atmosphere": "with butterflies drifting past",
+      "companions": "with small mushrooms growing around its base",
+      "medium": "botanical illustration on cream paper",
+      "lighting": "sunlight glowing through leaves and petals",
+      "palette": "petal pink and moss green"
+    },
+    "seed": 632595,
+    "date": "2026-12-25",
+    "tags": [
+      "Grounded Nature",
+      "Plant-Based",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261225-154845.webp",
+    "displayUrl": "output/display/buddha-20261225-154845.webp"
+  },
+  {
     "id": "buddha-20261224-154534",
     "title": "Mossy Stone #255",
     "imageUrl": "output/buddha-20261224-154534.jpg",
