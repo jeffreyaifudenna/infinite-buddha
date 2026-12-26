@@ -1,5 +1,30 @@
 [
   {
+    "id": "buddha-20261226-145746",
+    "title": "Whispering Pines #948",
+    "imageUrl": "output/buddha-20261226-145746.jpg",
+    "prompt": "A cinematic digital painting of a Silla Korean rough geode-crystal Buddha, seated with both hands forming the teaching gesture, on a ring of drifting stones around a giant planet in endless starlit night. Lit by cool backlight with gold highlights. A palette of deep indigo and gold.",
+    "theme": "cosmic",
+    "variables": {
+      "material": "rough geode-crystal",
+      "pose": "seated with both hands forming the teaching gesture",
+      "lineage": "Silla Korean",
+      "place": "on a ring of drifting stones around a giant planet",
+      "time": "in endless starlit night",
+      "medium": "cinematic digital painting",
+      "lighting": "cool backlight with gold highlights",
+      "palette": "deep indigo and gold"
+    },
+    "seed": 583876,
+    "date": "2026-12-26",
+    "tags": [
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261226-145746.webp",
+    "displayUrl": "output/display/buddha-20261226-145746.webp"
+  },
+  {
     "id": "buddha-20261225-154845",
     "title": "Rooted Harmony #396",
     "imageUrl": "output/buddha-20261225-154845.jpg",
