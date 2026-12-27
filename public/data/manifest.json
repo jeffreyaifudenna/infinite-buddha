@@ -1,5 +1,36 @@
 [
   {
+    "id": "buddha-20261227-152645",
+    "title": "Quantum Silence #567",
+    "imageUrl": "output/buddha-20261227-152645.jpg",
+    "prompt": "A watercolor on textured paper of a life-sized Gupta-era Indian carved pink rock-salt Buddha portrayed as Amitabha, the Buddha of infinite light, with a radiant halo, walking with quiet, deliberate steps with open eyes and a strong, steady gaze, among rippled red desert dunes under a full moon with fireflies hovering. Lit by warm rim lighting.",
+    "theme": "organic",
+    "variables": {
+      "material": "carved pink rock-salt",
+      "figure": "portrayed as Amitabha, the Buddha of infinite light, with a radiant halo",
+      "pose": "walking with quiet, deliberate steps",
+      "expression": "with open eyes and a strong, steady gaze",
+      "scale": "life-sized",
+      "lineage": "Gupta-era Indian",
+      "place": "among rippled red desert dunes",
+      "time": "under a full moon",
+      "atmosphere": "with fireflies hovering",
+      "medium": "watercolor on textured paper",
+      "lighting": "warm rim lighting"
+    },
+    "seed": 737326,
+    "date": "2026-12-27",
+    "tags": [
+      "Serenity",
+      "Hand-Crafted",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261227-152645.webp",
+    "displayUrl": "output/display/buddha-20261227-152645.webp"
+  },
+  {
     "id": "buddha-20261226-145746",
     "title": "Whispering Pines #948",
     "imageUrl": "output/buddha-20261226-145746.jpg",
