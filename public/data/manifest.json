@@ -1,5 +1,32 @@
 [
   {
+    "id": "buddha-20261228-191245",
+    "title": "Inner Calm #872",
+    "imageUrl": "output/buddha-20261228-191245.jpg",
+    "prompt": "A polished 3D render of a layered cut-paper Buddha, floating in lotus position with a playful hint of a grin, among slow-drifting hot-air balloons at dawn with small paper stars hanging in the air, with a folded paper crane beside it. Every surface shows fine, crisp texture.",
+    "theme": "daydream",
+    "variables": {
+      "material": "layered cut-paper",
+      "pose": "floating in lotus position",
+      "expression": "with a playful hint of a grin",
+      "place": "among slow-drifting hot-air balloons",
+      "time": "at dawn",
+      "atmosphere": "with small paper stars hanging in the air",
+      "companions": "with a folded paper crane beside it",
+      "medium": "polished 3D render",
+      "finish": "every surface shows fine, crisp texture"
+    },
+    "seed": 419289,
+    "date": "2026-12-28",
+    "tags": [
+      "Hand-Crafted",
+      "Soft Light",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261228-191245.webp",
+    "displayUrl": "output/display/buddha-20261228-191245.webp"
+  },
+  {
     "id": "buddha-20261227-152645",
     "title": "Quantum Silence #567",
     "imageUrl": "output/buddha-20261227-152645.jpg",
