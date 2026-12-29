@@ -1,5 +1,31 @@
 [
   {
+    "id": "buddha-20261229-163653",
+    "title": "Rooted Stillness #110",
+    "imageUrl": "output/buddha-20261229-163653.jpg",
+    "prompt": "An oil painting on canvas of a Burmese deep-blue lapis lazuli Buddha, carved in relief with timeless quiet eyes, in a narrow canyon of banded sandstone in the late afternoon.",
+    "theme": "organic",
+    "variables": {
+      "material": "deep-blue lapis lazuli",
+      "pose": "carved in relief",
+      "expression": "with timeless quiet eyes",
+      "lineage": "Burmese",
+      "place": "in a narrow canyon of banded sandstone",
+      "time": "in the late afternoon",
+      "medium": "oil painting on canvas"
+    },
+    "seed": 846605,
+    "date": "2026-12-29",
+    "tags": [
+      "Serenity",
+      "Hand-Crafted",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261229-163653.webp",
+    "displayUrl": "output/display/buddha-20261229-163653.webp"
+  },
+  {
     "id": "buddha-20261228-191245",
     "title": "Inner Calm #872",
     "imageUrl": "output/buddha-20261228-191245.jpg",
