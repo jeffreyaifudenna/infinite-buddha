@@ -1,5 +1,31 @@
 [
   {
+    "id": "buddha-20261230-181659",
+    "title": "River Stone #614",
+    "imageUrl": "output/buddha-20261230-181659.jpg",
+    "prompt": "A documentary photograph with natural colors of a Tang-dynasty Chinese fern-and-wildflower Buddha, reclining on one side, among giant lotus leaves on a warm pond at twilight. A palette of leaf green and bright marigold. Subtle, lifelike detail throughout.",
+    "theme": "living",
+    "variables": {
+      "material": "fern-and-wildflower",
+      "pose": "reclining on one side",
+      "lineage": "Tang-dynasty Chinese",
+      "place": "among giant lotus leaves on a warm pond",
+      "time": "at twilight",
+      "medium": "documentary photograph with natural colors",
+      "palette": "leaf green and bright marigold",
+      "finish": "subtle, lifelike detail throughout"
+    },
+    "seed": 986749,
+    "date": "2026-12-30",
+    "tags": [
+      "Grounded Nature",
+      "Plant-Based",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261230-181659.webp",
+    "displayUrl": "output/display/buddha-20261230-181659.webp"
+  },
+  {
     "id": "buddha-20261229-163653",
     "title": "Rooted Stillness #110",
     "imageUrl": "output/buddha-20261229-163653.jpg",
