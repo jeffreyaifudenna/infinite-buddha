@@ -1,5 +1,32 @@
 [
   {
+    "id": "buddha-20261231-163017",
+    "title": "Mindful Breath #629",
+    "imageUrl": "output/buddha-20261231-163017.jpg",
+    "prompt": "A photorealistic photograph of a monumental Kamakura Japanese pitted meteorite-iron Buddha seated beneath the raised hoods of a many-headed serpent, with a soft, compassionate expression, on the quiet surface of the moon with Earth rising behind. A palette of black and gold. A wide establishing shot. Sharp focus with fine detail throughout.",
+    "theme": "cosmic",
+    "variables": {
+      "material": "pitted meteorite-iron",
+      "figure": "seated beneath the raised hoods of a many-headed serpent",
+      "expression": "with a soft, compassionate expression",
+      "scale": "monumental",
+      "lineage": "Kamakura Japanese",
+      "place": "on the quiet surface of the moon with Earth rising behind",
+      "medium": "photorealistic photograph",
+      "palette": "black and gold",
+      "camera": "a wide establishing shot",
+      "finish": "sharp focus with fine detail throughout"
+    },
+    "seed": 272746,
+    "date": "2026-12-31",
+    "tags": [
+      "Serenity",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20261231-163017.webp",
+    "displayUrl": "output/display/buddha-20261231-163017.webp"
+  },
+  {
     "id": "buddha-20261230-181659",
     "title": "River Stone #614",
     "imageUrl": "output/buddha-20261230-181659.jpg",
