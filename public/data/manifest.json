@@ -1,5 +1,33 @@
 [
   {
+    "id": "buddha-20270101-164728",
+    "title": "Simple Life #621",
+    "imageUrl": "output/buddha-20270101-164728.jpg",
+    "prompt": "A fine art photograph with subtle film grain of a towering Sukhothai Thai luminous moonstone Buddha surrounded by hundreds of tiny matching Buddhas, seated in lotus position with a serene downcast gaze, inside an ancient cosmic cathedral of starlit stained glass etched with sacred geometry at dusk. Richly detailed down to the smallest surface.",
+    "theme": "cosmic",
+    "variables": {
+      "material": "luminous moonstone",
+      "figure": "surrounded by hundreds of tiny matching Buddhas",
+      "pose": "seated in lotus position",
+      "expression": "with a serene downcast gaze",
+      "scale": "towering",
+      "lineage": "Sukhothai Thai",
+      "place": "inside an ancient cosmic cathedral of starlit stained glass etched with sacred geometry",
+      "time": "at dusk",
+      "medium": "fine art photograph with subtle film grain",
+      "finish": "richly detailed down to the smallest surface"
+    },
+    "seed": 174163,
+    "date": "2027-01-01",
+    "tags": [
+      "Serenity",
+      "Sacred Geometry",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20270101-164728.webp",
+    "displayUrl": "output/display/buddha-20270101-164728.webp"
+  },
+  {
     "id": "buddha-20261231-163017",
     "title": "Mindful Breath #629",
     "imageUrl": "output/buddha-20261231-163017.jpg",
