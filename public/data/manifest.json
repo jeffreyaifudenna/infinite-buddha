@@ -1,5 +1,30 @@
 [
   {
+    "id": "buddha-20270102-152836",
+    "title": "Timeless Solitude #728",
+    "imageUrl": "output/buddha-20270102-152836.jpg",
+    "prompt": "A gouache illustration of a folded-paper origami Buddha, seated in meditation with hands resting in the lap with a wide, joyful smile, in a shallow turquoise lagoon. Lit by bright, clear sunlight.",
+    "theme": "daydream",
+    "variables": {
+      "material": "folded-paper origami",
+      "pose": "seated in meditation with hands resting in the lap",
+      "expression": "with a wide, joyful smile",
+      "place": "in a shallow turquoise lagoon",
+      "medium": "gouache illustration",
+      "lighting": "bright, clear sunlight"
+    },
+    "seed": 149039,
+    "date": "2027-01-02",
+    "tags": [
+      "Hand-Crafted",
+      "Soft Light",
+      "Painted",
+      "AI Art"
+    ],
+    "thumbUrl": "output/thumbs/buddha-20270102-152836.webp",
+    "displayUrl": "output/display/buddha-20270102-152836.webp"
+  },
+  {
     "id": "buddha-20270101-164728",
     "title": "Simple Life #621",
     "imageUrl": "output/buddha-20270101-164728.jpg",
